@@ -2,7 +2,8 @@
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => Math.random() * (b - a) + a;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const music = $("musica");
+const inFrame = window.self !== window.top;
+const music = inFrame ? null : $("musica");
 const isHome = !!$("startButton");
 
 /* ---------- Nieve ---------- */
@@ -159,12 +160,32 @@ if (isHome) {
     startShow("dog");
   });
 
-  go.addEventListener("click", () => {
-    if (music && !music.paused) {
-      sessionStorage.setItem("musicaActiva", "true");
-      sessionStorage.setItem("musicaTiempo", music.currentTime);
-    }
+  /* La carta se abre encima del inicio, sin cambiar de página,
+     para que la canción siga sonando sin cortes */
+  const frame = document.createElement("iframe");
+  frame.className = "carta-frame";
+  frame.title = "Carta";
+  frame.hidden = true;
+  document.body.appendChild(frame);
+
+  const showLetter = () => {
+    if (!frame.getAttribute("src")) frame.src = "carta.html";
+    frame.hidden = false;
+    document.body.style.overflow = "hidden";
+    stopShow();
+  };
+  const hideLetter = () => {
+    frame.hidden = true;
+    document.body.style.overflow = "";
+    if (music && !music.paused) startShow("dog");
+  };
+
+  go.addEventListener("click", e => {
+    e.preventDefault();
+    history.pushState({ carta: true }, "");
+    showLetter();
   });
+  addEventListener("popstate", hideLetter);
 }
 
 /* ---------- Página de la carta ---------- */
@@ -173,7 +194,7 @@ if ($("envelope")) {
         ins = $("envelopeInstruction"), gal = $("fotografias");
   const textoInicial = ins.textContent;
 
-  /* Continuar la música que venía de la página anterior */
+  /* Si la carta se abre sola (sin el inicio), retomar la música guardada */
   if (sessionStorage.getItem("musicaActiva") === "true" && music) {
     const resume = () => {
       music.currentTime = Number(sessionStorage.getItem("musicaTiempo")) || 0;

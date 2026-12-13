@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251e">
+    <meta name="description" content="Una sorpresa navideña preparada especialmente para Jose Sierra.">
+
+    <title>Una Navidad Especial para Jose Sierra ❤️</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/efectos.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <audio id="musica" loop preload="auto">
+        <source src="assets/music/cancion.mp3" type="audio/mpeg">
+        Tu navegador no admite la reproducción de audio.
+    </audio>
+
+    <main class="welcome-screen" id="inicio">
+
+        <div class="snow-container" id="snow"></div>
+
+        <canvas id="fireworks" aria-hidden="true"></canvas>
+
+        <div class="lights"></div>
+
+        <div class="decoration decoration-left">✦</div>
+        <div class="decoration decoration-right">❄</div>
+
+        <div class="welcome-content">
+
+            <span class="top-label">
+                UNA NAVIDAD DIFERENTE
+            </span>
+
+            <h1>
+                ¿Está preparado
+                <span>para una sorpresa?</span>
+            </h1>
+
+            <p class="welcome-text">
+                Hay pequeños detalles que hacen que
+                esta Navidad sea mucho más especial...
+            </p>
+
+            <div class="dogs-container">
+
+                <div class="dog dog-one" aria-label="Perrito">🐕</div>
+                <div class="dog dog-two" aria-label="Perrito">🐕</div>
+                <div class="dog dog-three" aria-label="Perrito">🐶</div>
+
+            </div>
+
+            <p class="dog-message">
+                Parece que alguien también lo quiere saludar...
+            </p>
+
+            <div class="music-invitation">
+
+                <span class="music-symbol">♫</span>
+
+                <p>Antes de continuar...</p>
+
+                <span class="invitation-text">
+                    Me encantaría que escuchara esta canción.
+                </span>
+
+                <span class="song-name"></span>
+
+                <button
+                    class="surprise-button"
+                    id="startButton"
+                    type="button"
+                    aria-label="Reproducir canción"
+                >
+                    <span id="buttonText">Reproducir canción</span>
+                    <span class="button-icon">♫</span>
+                </button>
+
+                <p class="music-status" id="musicStatus" aria-live="polite">
+                    Una melodía preparada especialmente para este momento.
+                </p>
+
+            </div>
+
+            <div class="letter-invitation">
+
+                <p>Cuando esté listo...</p>
+
+                <a
+                    href="carta.html"
+                    class="surprise-button secondary-button"
+                    id="continueButton"
+                >
+                    Abrir la carta ♡
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="bottom-decoration">
+            <span>FELIZ NAVIDAD</span>
+            <span>✧</span>
+            <span>CON CARIÑO</span>
+        </div>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
